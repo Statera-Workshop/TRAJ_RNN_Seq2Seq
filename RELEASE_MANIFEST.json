@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "file": "tr_seq2seq_model.pth",
+      "run": "tr_seq2seq",
+      "sha256": "1d0648dd699104489faa0463f3ff5cf6ee56fc6c06671cddde6dd941f8343233",
+      "mb": 0.1
+    }
+  ]
+}
