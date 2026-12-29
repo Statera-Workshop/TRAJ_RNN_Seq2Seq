@@ -10,7 +10,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| Seq2Seq LSTM | `prediction.trajectory_forecast` | supervised | from_scratch, S budget | pass | 0.157 | 1 / 1 |
+| Seq2Seq LSTM | `prediction.trajectory_forecast` | supervised | from_scratch, S budget | pass | 0.157 | 4 / 5 |
 
 ## Method
 
@@ -29,6 +29,12 @@ Value: skill = 1 - ADE / ADE of constant velocity (one prediction per agent; hig
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
 | 777 | `tr_seq2seq` | 0.157 | 0.000 | 0.000 | 0.716 -> 0.559 | pass |
+| 778 | `tr_seq2seq_s778` | 0.160 | 0.000 | 0.000 | 0.702 -> 0.566 | fail(not_converging) |
+| 779 | `tr_seq2seq_s779` | 0.152 | 0.000 | 0.000 | 0.730 -> 0.559 | pass |
+| 780 | `tr_seq2seq_s780` | 0.145 | 0.000 | 0.000 | 0.719 -> 0.565 | pass |
+| 781 | `tr_seq2seq_s781` | 0.146 | 0.000 | 0.000 | 0.722 -> 0.561 | pass |
+
+All 5 finished seeds: mean 0.152, range 0.145 - 0.160 (failed runs included).
 
 ![training loss](curve.png)
 
@@ -49,6 +55,14 @@ Value: skill = 1 - ADE / ADE of constant velocity (one prediction per agent; hig
 | peak_vram_gb | 0.1 |
 
 </details>
+
+## Known failures - challengers welcome
+
+Not every seed passed. The failed runs are published as they are:
+
+- seed 778 (`tr_seq2seq_s778`): fail(not_converging) - last10/first10=0.806 > 0.8
+
+If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
 
 S rule: completed; mean training loss of the last 10 % of the steps <= 0.8 x the first 10 %; value >= minimum. All limits were fixed before the runs.
 
